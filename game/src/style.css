@@ -1,0 +1,103 @@
+/* Ember Ridge Grand Prix — interface styling. The canvas is the game; this
+   file only dresses the HUD, the menu and the results table around it. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #101418; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#stage { position: relative; width: 1280px; height: 720px; max-width: 100vw; max-height: 100vh; }
+#game { display: block; width: 100%; height: 100%; background: #4a8f3c; }
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud-top-left {
+  position: absolute; top: 16px; left: 16px;
+  background: rgba(10, 12, 16, 0.72); border-radius: 10px; padding: 10px 14px;
+  border-left: 5px solid #ffd23e;
+}
+#hud-lap { font-size: 30px; font-weight: 800; letter-spacing: 1px; }
+#hud-pos { font-size: 22px; font-weight: 800; color: #ffd23e; }
+#hud-time, #hud-best { font-size: 15px; color: #cfd6dd; font-variant-numeric: tabular-nums; }
+#hud-top-right {
+  position: absolute; top: 16px; right: 16px; text-align: right;
+  background: rgba(10, 12, 16, 0.72); border-radius: 10px; padding: 8px 16px;
+  border-right: 5px solid #e8442e;
+}
+#hud-speed { font-size: 52px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#hud-speed-unit { font-size: 14px; color: #cfd6dd; letter-spacing: 2px; }
+#hud-track { font-size: 13px; color: #ffd23e; margin-top: 4px; letter-spacing: 1px; }
+#hud-offtrack {
+  position: absolute; top: 150px; left: 50%; transform: translateX(-50%);
+  background: #e8442e; color: #fff; font-weight: 800; font-size: 18px;
+  padding: 6px 18px; border-radius: 6px; letter-spacing: 1px;
+}
+#minimap {
+  position: absolute; right: 16px; bottom: 16px;
+  background: rgba(10, 12, 16, 0.65); border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+#hud-help {
+  position: absolute; bottom: 16px; left: 16px;
+  font-size: 13px; color: rgba(255, 255, 255, 0.85);
+  background: rgba(10, 12, 16, 0.55); padding: 5px 10px; border-radius: 6px;
+}
+
+/* ---- Countdown / finish banner ---- */
+#banner {
+  position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 110px; font-weight: 900; color: #ffd23e;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 42px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* ---- Menu ---- */
+#menu {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8, 12, 10, 0.88), rgba(8, 12, 10, 0.72));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 24px; text-align: center;
+}
+#menu h1 { font-size: 56px; line-height: 1.02; letter-spacing: 2px; color: #ffd23e; }
+#menu .subtitle { font-size: 17px; color: #dfe6ec; }
+#menu h2 { font-size: 15px; letter-spacing: 2px; color: #9fb0bd; margin-top: 8px; }
+.cards { display: flex; gap: 10px; }
+.card {
+  width: 250px; text-align: left; cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); color: #f2f2f2;
+  border: 2px solid rgba(255, 255, 255, 0.18); border-radius: 10px; padding: 12px 14px;
+  font-family: inherit;
+}
+.card:hover { border-color: #ffd23e; }
+.card.selected { border-color: #ffd23e; background: rgba(255, 210, 62, 0.16); }
+.card b { display: block; font-size: 17px; margin-bottom: 4px; }
+.card span { font-size: 13px; color: #c8d2da; line-height: 1.35; display: block; }
+.card .swatch {
+  display: inline-block; width: 14px; height: 14px; border-radius: 3px;
+  margin-right: 7px; vertical-align: -1px; border: 1px solid rgba(255, 255, 255, 0.5);
+}
+#start-btn, #again-btn {
+  margin-top: 12px; cursor: pointer; font-family: inherit;
+  font-size: 22px; font-weight: 800; letter-spacing: 2px;
+  color: #141414; background: #ffd23e; border: none; border-radius: 10px;
+  padding: 13px 42px;
+}
+#start-btn:hover, #again-btn:hover { background: #ffe06a; }
+#menu .hint { font-size: 13px; color: #9fb0bd; }
+
+/* ---- Results ---- */
+#results {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(10, 12, 16, 0.92); border-radius: 14px; padding: 26px 34px;
+  border: 2px solid #ffd23e; text-align: center; min-width: 460px;
+}
+#results h2 { font-size: 30px; color: #ffd23e; margin-bottom: 12px; }
+#results table { width: 100%; border-collapse: collapse; font-size: 17px; }
+#results th, #results td { padding: 7px 12px; text-align: left; }
+#results th { color: #9fb0bd; font-size: 13px; letter-spacing: 1px; }
+#results tr.you td { color: #ffd23e; font-weight: 800; }
